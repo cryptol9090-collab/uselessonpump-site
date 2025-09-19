@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>$USELESS – The coin that proudly does nothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f1a; 
+    --ink:#dbe5f5; /* bianco meno accecante */
+    --muted:#9bb0cf;
+    --accent:#FFD700; /* giallo originale useless */
+    --danger:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(180deg,#070c18,#0b0f1a 100%);
+    font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+    color:var(--ink);
+    text-align:center;
+  }
+  .content{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+    max-width:800px;
+    padding:20px;
+  }
+  .logo{
+    width:140px;
+    height:auto;
+  }
+  h1{
+    font-size:clamp(42px,7vw,88px);
+    font-weight:900;
+    letter-spacing:-1px;
+    color:var(--accent);
+  }
+  .subtitle{
+    font-size:clamp(18px,3vw,28px);
+    font-weight:600;
+    color:var(--muted);
+  }
+  p{
+    font-size:clamp(16px,2.5vw,22px);
+    color:var(--muted);
+  }
+  .ca{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:20px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:12px 16px;
+  }
+  .ca code{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:14px;
+    color:var(--ink);
+  }
+  .btn{
+    background:var(--accent);
+    border:none;
+    padding:8px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+    color:#101523;
+  }
+  .socials{
+    display:flex;
+    gap:14px;
+    margin-top:16px;
+  }
+  .socials a{
+    display:inline-block;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    padding:10px 18px;
+    border-radius:12px;
+    color:var(--ink);
+    font-weight:600;
+    text-decoration:none;
+    transition:all .2s;
+  }
+  .socials a:hover{
+    background:var(--accent);
+    color:#101523;
+  }
+  .footer-note{
+    font-size:12px;
+    margin-top:14px;
+    color:var(--muted);
+  }
+  .toast{
+    position:fixed;
+    left:50%;top:20px;
+    transform:translateX(-50%);
+    background:#0b1220;
+    padding:8px 14px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.08);
+    font-weight:700;
+    box-shadow:0 8px 24px rgba(0,0,0,.5);
+    color:var(--ink);
+  }
+</style>
+</head>
+<body>
+  <div class="content">
+    <img src="logo.png" alt="USELESS Logo" class="logo">
+    <h1>$USELESS</h1>
+    <div class="subtitle">on pump.fun</div>
+    <p>The coin that proudly does nothing</p>
+
+    <div class="ca">
+      <strong>CA:</strong>
+      <code id="caText">5NnL7oRMtVW3ZqAt95gJQs12Fbz2caCYh9rgy1kQpump</code>
+      <button class="btn" id="copyCA">Copy</button>
+    </div>
+
+    <!-- Socials -->
+    <div class="socials">
+      <a href="https://x.com/i/communities/1968548206771343754" target="_blank">X (Twitter)</a>
+      <a href="https://t.me/" target="_blank">Telegram</a>
+    </div>
+
+    <!-- Footer note -->
+    <div class="footer-note">
+      $USELESS on pump.fun. No token sold here just an useless website.
+    </div>
+  </div>
+
+<script>
+  const toast = (text)=>{
+    const t=document.createElement('div'); 
+    t.className='toast'; 
+    t.textContent=text; 
+    document.body.appendChild(t);
+    setTimeout(()=>{t.style.transition='opacity .4s';t.style.opacity=0},1200);
+    setTimeout(()=>t.remove(),1800);
+  };
+
+  // Copy CA
+  document.getElementById('copyCA').addEventListener('click', async ()=>{
+    const ca = document.getElementById('caText').textContent.trim();
+    try{
+      await navigator.clipboard.writeText(ca);
+      toast('CA copied ✅');
+    }catch(err){
+      toast('Clipboard error');
+    }
+  });
+</script>
+</body>
+</html>
